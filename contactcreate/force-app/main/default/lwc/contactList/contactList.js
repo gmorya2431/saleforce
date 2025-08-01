@@ -1,0 +1,21 @@
+import { LightningElement, wire } from 'lwc';
+import FIRST_NAME_FIELD from '@salesforce/schema/Contact.FirstName';
+import LAST_NAME_FIELD from '@salesforce/schema/Contact.LastName';
+import EMAIL_FIELD from '@salesforce/schema/Contact.Email';
+import { reduceErrors } from 'c/ldsUtils';
+import getContacts from '@salesforce/apex/ContactController.getContacts';
+const COLUMNS = [
+    { label: 'First Name', fieldName: FIRST_NAME_FIELD.fieldApiName, type: 'text' },
+    { label: 'Last Name', fieldName: LAST_NAME_FIELD.fieldApiName, type: 'currency' },
+    { label: 'Email', fieldName: EMAIL_FIELD.fieldApiName, type: 'text' }
+];
+export default class AccountList extends LightningElement {
+    columns = COLUMNS;
+    @wire(getContacts)
+    contact;
+
+    get errors() {
+    return (this.contact.error) ?
+        reduceErrors(this.contact.error) : [];
+}
+}
